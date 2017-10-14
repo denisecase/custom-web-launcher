@@ -2,7 +2,6 @@
 
 Customized Chrome 'New Tab' Extension, that can be updated with current links each semester.
 
-
 Extensions are small browser add-ons that add new and useful features to Chrome.
 
 customweblauncher@gmail.com
@@ -17,10 +16,16 @@ Special Interest Group on Computer Science Education
 
 Create your own "new tab" extension by starting with this code.
 
+https://bitbucket.org/sigcse2018/chrome_home_nwmsu
+
 - Option 1: Create a BitBucket account, create a new repo and import from the repo below
 - Option 2: Fork a copy of the code to your local machine. 
 
-https://bitbucket.org/sigcse2018/chrome_home_nwmsu
+## Educational Links
+
+- [Published Chrome Extension]( https://chrome.google.com/webstore/detail/bjcnlknhmbnejpgmpblndpddpckjhomm/publish-accepted?authuser=1)
+-	[Repository](https://bitbucket.org/sigcse2018/chrome_home_nwmsu)
+-	[Canvas Lessons Library](https://nwmissouri.instructure.com/courses/8431)
 
 
 ## Contact Us
@@ -30,8 +35,7 @@ Northwest Missouri State University
 - Denise Case dcase@nwmissouri.edu
 - Doug Hawley hawley@nwmissouri.edu
 
-
-## References & Links
+## References
 
 - [SIGCSE 2018](https://sigcse2018.sigcse.org/)
 - [Dillinger Markdown Editor](http://dillinger.io/)
