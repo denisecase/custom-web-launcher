@@ -13,6 +13,15 @@ Association for Computing Machinery
 
 Special Interest Group on Computer Science Education
 
+## Customize the Code
+
+Create your own "new tab" extension by starting with this code.
+
+- Option 1: Create a BitBucket account, create a new repo and import from the repo below
+- Option 2: Fork a copy of the code to your local machine. 
+
+https://bitbucket.org/sigcse2018/chrome_home_nwmsu
+
 
 ## Contact Us
 
