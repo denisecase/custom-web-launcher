@@ -32,3 +32,7 @@ Northwest Missouri State University
 https://www.ricocheting.com/code/javascript/html-generator/date-time-clock)
 - [Favicon Generator](https://realfavicongenerator.net)
 - [PicResize](http://picresize.com/)
+
+## Preview
+
+![screenshot](screenshot.png?raw=true "Title")
