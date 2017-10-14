@@ -1,41 +1,41 @@
 {
- "name": "App",
- "icons": [
-  {
-   "src": "\/android-icon-36x36.png",
-   "sizes": "36x36",
-   "type": "image\/png",
-   "density": "0.75"
+  "manifest_version" : 2,
+  "name" : "Custom Web Launcher",
+  "short_name" : "Web Launcher",
+  "version" : "0.3",
+  "description" : "A Chrome new tab extension that can be customized each semester.",
+  "icons" : {
+    "128" : "128x128.png"
   },
-  {
-   "src": "\/android-icon-48x48.png",
-   "sizes": "48x48",
-   "type": "image\/png",
-   "density": "1.0"
+  "browser_action" : {
+    "default_icon" : {
+      "16" : "rsz_n60-2stack-w_small.png"
+    },
+    "default_title" : "Custom Web Launcher"
   },
-  {
-   "src": "\/android-icon-72x72.png",
-   "sizes": "72x72",
-   "type": "image\/png",
-   "density": "1.5"
+  "author" : "Denise Case and Doug Hawley",
+  "chrome_url_overrides" : {
+    "newtab" : "tab.html"
   },
-  {
-   "src": "\/android-icon-96x96.png",
-   "sizes": "96x96",
-   "type": "image\/png",
-   "density": "2.0"
+  "file_system_provider_capabilities" : {
+    "configurable" : true,
+    "multiple_mounts" : true,
+    "source" : "network"
   },
-  {
-   "src": "\/android-icon-144x144.png",
-   "sizes": "144x144",
-   "type": "image\/png",
-   "density": "3.0"
+  "incognito" : "spanning",
+  "offline_enabled" : true,
+  "omnibox" : {
+    "keyword" : "aString"
   },
-  {
-   "src": "\/android-icon-192x192.png",
-   "sizes": "192x192",
-   "type": "image\/png",
-   "density": "4.0"
-  }
- ]
+  "optional_permissions" : [
+    "tabs"
+  ],
+  "permissions" : [
+    "storage",
+    "alarms",
+    "notifications",
+    "tabs",
+    "<all_urls>",
+    "http://www.bing.com/HPImageArchive.aspx?format=js&idx=0&n=1"
+  ]
 }
