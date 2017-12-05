@@ -1,7 +1,7 @@
 {
   "manifest_version" : 2,
   "name" : "Custom Web Launcher",
-  "short_name" : "Web Launcher",
+  "short_name" : "Web Launch",
   "version" : "0.3",
   "description" : "A Chrome new tab extension that can be customized each semester.",
   "icons" : {
