@@ -49,9 +49,47 @@ function GetGreeting() {
  * window.setInterval to call each function every 1000 milliseconds (1 sec).  
  */
 window.onload = function () {
+  UpdateBackgroundImage('https://www.bing.com/HPImageArchive.aspx?format=js&idx=0&n=1')
   GetClock()
   setInterval(GetClock, 1000)
   GetGreeting()
   setInterval(GetGreeting, 1000)
 }
 
+/**
+ * Update background image with Bing Image of the Day
+ * @param {String} url 
+ * @return {Object} response
+ */
+function UpdateBackgroundImage(url) {
+  let xmlhttp = new window.XMLHttpRequest()
+
+  xmlhttp.onreadystatechange = function () {
+    if (this.readyState == 4 && this.status == 200) { // when done & successful
+      console.log('Response received: ' + this.responseText)
+      var imageURL = ExtractImageURL(JSON.parse(this.responseText));
+      console.log('Image url: ' + imageURL)
+      SetBackgroundImage(imageURL)
+    }
+  };
+  xmlhttp.open("GET", url, true)  // define the request as a get, to this url, asynchronous
+  xmlhttp.send()                 // actually send request to server
+}
+
+/**
+ * Extract first image URL from Bing response JSON.
+ * @param {Object} response
+ * @return {String} imageURL 
+ */
+function ExtractImageURL(response) {
+  var suffix = response.images[0].url
+  return 'http://bing.com/' + suffix
+}
+
+/**
+ * Set background image to imageURL
+ * @param {String} imageURL 
+ */
+function SetBackgroundImage(imageURL) {
+  document.getElementById("background").style.backgroundImage = 'url("' + imageURL + '"'
+}

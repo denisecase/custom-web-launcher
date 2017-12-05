@@ -3,9 +3,18 @@ body, html {
   margin: 0px;
   font: 400 12px/1.8 "Lato", sans-serif;
   background-color: rgb(0, 103, 71);
-  ;
   color: white;
 }
+
+#background {
+  height: 100%;
+  position: relative;
+  opacity: 0.95;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
 header {
   padding: 5px;
 }
