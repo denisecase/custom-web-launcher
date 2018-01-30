@@ -2,8 +2,8 @@
   "manifest_version": 2,
   "name": "Custom Web Launcher",
   "short_name": "Web Launch",
-  "version": "0.3",
-  "description": "A Chrome new tab extension that can be customized each semester.",
+  "version": "0.4",
+  "description": "A Chrome new tab extension that can be customized each semester. Learn how at the SIGCSE 2018 Chrome Home Workshop: Six Fun Activities Introducing Basic Web Programming Techniques.",
   "icons": {
     "128": "images/128x128.png"
   },
