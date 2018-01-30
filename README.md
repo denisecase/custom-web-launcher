@@ -28,12 +28,18 @@ Friday, February 23, 7:00 pm - 10:00 pm
 Room: 302
 
 This workshop will provide participants with several small, fun classroom activities culminating in a useful web-based application that allows individuals to fully customize the page resulting from opening a new tab in Google Chrome. Attendees will participate in and receive Canvas lessons introducing popular web-based techniques including HTML, JSON, Cascading Style Sheets, JavaScript and Google Chrome extension creation and distribution. The workshop proceeds in six short lessons in which we will:
+
 1. download and install the free software required,
+
 2. introduce basic concepts in HTML,
+
 3. create and link cascading style sheets (CSS),
+
 4. construct a JavaScript file implementing some basic logic constructs into our web page,
-5. create a JSON manifest file to enable our app to serve as a Chrome extension, and 
-6. make the extension available in the chrome web store (if desired, small cost)
+
+5. create a JSON manifest file to enable our app to serve as a Chrome extension, and
+
+6. make the extension available in the chrome web store (if desired, small cost).
  
 Participants will create a “New Tab” extension for their school that can be customized and shared.
 
