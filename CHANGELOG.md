@@ -93,7 +93,7 @@ For subsequent tests, reload the unpacked extension.
 ```shell
 git add -A
 git commit -m "Prepare X.Y.Z"
-git push -u origin main
+git push -u origin master
 ```
 
 Verify actions run on GitHub. After success:
