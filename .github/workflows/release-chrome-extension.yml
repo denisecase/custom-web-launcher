@@ -1,0 +1,183 @@
+# ============================================================
+# .github/workflows/release-chrome-extension.yml (CUSTOM)
+# ============================================================
+# Updated: 2026-12-25
+#
+# WHAT: Package the Chrome extension and attach it to the GitHub Release.
+#
+# WHY: Provide the exact ZIP archive to upload to the Chrome Web Store,
+#      with a checksum, built from the tagged commit.
+#
+# HOW: Push a version tag. See the Release Procedure in CHANGELOG.md.
+#
+# OBS: release-on-tag.yml creates the GitHub Release for vX.Y.0 tags.
+#      This workflow waits for that release, then attaches the files.
+#      Patch tags have no shared release, so this workflow creates one.
+# OBS: Chrome Web Store submission is manual.
+#
+# REQ: Never create or modify Git tags automatically.
+# ============================================================
+
+# ============================================================
+# === ACTIONS TAB NAME FOR THIS WORKFLOW ===
+# ============================================================
+
+name: Release Chrome Extension
+
+# ============================================================
+# === TRIGGER ON ===
+# ============================================================
+
+on:
+  push:
+    tags:
+      - "v*" # WHY: Step B1 validates the full version.
+
+# ============================================================
+# === PERMISSIONS/CONCURRENCY/ENVIRONMENT ===
+# ============================================================
+
+permissions:
+  contents: write # WHY: Steps C1 and C2 create a patch release and attach files.
+
+concurrency:
+  group: release-chrome-extension-${{ github.ref }}
+  cancel-in-progress: false
+  # WHY: Prevent competing publication attempts for the same tag.
+
+# ============================================================
+# === JOBS ===
+# ============================================================
+
+jobs:
+
+  # ============================================================
+  # === JOB: PACKAGE AND ATTACH EXTENSION ===
+  # ============================================================
+
+  package:
+    name: Package Chrome extension
+    runs-on: ubuntu-latest
+    timeout-minutes: 15 # WHY: Allow time for the shared release to appear.
+
+    steps:
+
+      # ============================================================
+      # === STEPS: ASSEMBLE ===
+      # ============================================================
+
+      - name: A1) Checkout repository code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false # WHY: Subsequent steps do not need Git credentials.
+
+      # ============================================================
+      # === STEPS: VALIDATE AND PACKAGE ===
+      # ============================================================
+
+      - name: B1) Verify versions match the tag
+        id: version
+        env:
+          TAG: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          if [[ ! "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "::error::Invalid release tag: $TAG. Expected vMAJOR.MINOR.PATCH."
+            exit 1
+          fi
+          patch="${BASH_REMATCH[3]}"
+          version="${TAG#v}"
+
+          manifest_version=$(jq -r '.version' manifest.json)
+          citation_version=$(sed -nE 's/^version: *"?([^"[:space:]]+)"?.*$/\1/p' CITATION.cff)
+
+          echo "tag:           $version"
+          echo "manifest.json: $manifest_version"
+          echo "CITATION.cff:  $citation_version"
+
+          if [[ "$manifest_version" != "$version" || "$citation_version" != "$version" ]]; then
+            echo "::error::Versions in manifest.json and CITATION.cff must match the tag."
+            exit 1
+          fi
+
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "patch=$patch" >> "$GITHUB_OUTPUT"
+
+      - name: B2) Validate citation metadata
+        shell: bash
+        run: pipx run cffconvert --validate
+
+      - name: B3) Build ZIP archive and checksum
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        shell: bash
+        run: |
+          # REQ: List the license and every file the extension uses. Update when adding files.
+          # WHY: Only these files are distributed. Git stops with an error
+          # if a listed file is missing.
+          files=(
+            LICENSE
+            manifest.json
+            tab.html
+            tab.css
+            tab.js
+            images/128x128.png
+            images/rsz_n60-2stack-w_small.png
+          )
+
+          zip_name="custom-web-launcher-$VERSION.zip"
+          mkdir -p dist
+          git archive --format=zip --output="dist/$zip_name" HEAD "${files[@]}"
+
+          cd dist
+          sha256sum "$zip_name" > "$zip_name.sha256"
+          unzip -l "$zip_name"
+          cat "$zip_name.sha256"
+
+      # ============================================================
+      # === STEPS: PUBLISH ===
+      # ============================================================
+
+      - name: C1) Find or create the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+          PATCH: ${{ steps.version.outputs.patch }}
+        shell: bash
+        run: |
+          if [[ "$PATCH" != "0" ]]; then
+            # WHY: release-on-tag.yml does not publish patch releases.
+            if ! gh release view "$TAG" > /dev/null 2>&1; then
+              gh release create "$TAG" --verify-tag --title "${TAG#v}" --generate-notes
+            fi
+            exit 0
+          fi
+
+          # WHY: release-on-tag.yml creates this release. Wait for it rather
+          # than competing to create it.
+          for attempt in {1..40}; do
+            if gh release view "$TAG" > /dev/null 2>&1; then
+              echo "Release $TAG found."
+              exit 0
+            fi
+            echo "Waiting for release $TAG ($attempt of 40)."
+            sleep 15
+          done
+
+          echo "::error::Release $TAG not found. Check release-on-tag.yml, then rerun this workflow."
+          exit 1
+
+      - name: C2) Attach ZIP archive and checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ steps.version.outputs.version }}
+        shell: bash
+        run: |
+          # WHY: --clobber lets a failed run be repeated safely.
+          gh release upload "$TAG" \
+            "dist/custom-web-launcher-$VERSION.zip" \
+            "dist/custom-web-launcher-$VERSION.zip.sha256" \
+            --clobber

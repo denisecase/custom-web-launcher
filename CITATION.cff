@@ -1,0 +1,91 @@
+# ============================================================
+# CITATION.cff (How to cite this project)
+# ============================================================
+# REQ: Professional open projects SHOULD include this file.
+# USAGE: See https://citation-file-format.github.io/ for details.
+# check with:
+# uvx cffconvert --validate
+
+cff-version: "1.2.0"
+message: "If you use this work, please cite the SIGCSE 2018 Chrome Home workshop."
+type: software
+
+title: "Custom Web Launcher"
+version: "0.5.0"
+date-released: "2026-12-25"
+
+authors:
+  - family-names: Case
+    given-names: Denise M.
+    orcid: "https://orcid.org/0000-0001-6165-7389"
+    affiliation: "Northwest Missouri State University, School of Computer Science and Information Systems, Maryville, MO, USA"
+  - family-names: Hawley
+    given-names: Douglas
+    affiliation: "Northwest Missouri State University, School of Computer Science and Information Systems, Maryville, MO, USA"
+repository-code: "https://github.com/denisecase/custom-web-launcher"
+url: "https://github.com/denisecase/custom-web-launcher"
+license: MIT
+
+abstract: >
+  A customizable Chrome new tab extension providing a personalized
+  starting page for academic, professional, and everyday activities.
+  Links and resources can be updated each semester to support
+  changing courses, projects, and workflows.
+  The project also serves as an educational example of practical
+  web development using HTML, CSS, JavaScript, JSON,
+  and Chrome extension development and distribution.
+  Originally presented at the SIGCSE 2018 workshop
+  "Chrome Home: Six Fun Activities Introducing Basic Web
+  Programming Techniques" on February 23, 2018.
+
+keywords:
+  - chrome-extension
+  - browser-extension
+  - new-tab
+  - web-development
+  - web-programming
+  - productivity
+  - personalization
+  - academic-workflows
+  - computer-science-education
+  - computing-education
+  - educational-software
+  - sigcse
+  - html
+  - css
+  - javascript
+  - json
+  - git
+  - github
+  - open-source
+
+# WHY: Cite the published workshop as the primary reference.
+# OBS: GitHub shows this entry under "Cite this repository".
+preferred-citation:
+  type: conference-paper
+  title: "Chrome Home: Six Fun Activities Introducing Basic Web Programming Techniques (Abstract Only)"
+  authors:
+    - family-names: Case
+      given-names: Denise
+      orcid: "https://orcid.org/0000-0001-6165-7389"
+      affiliation: "Northwest Missouri State University, Maryville, MO, USA"
+    - family-names: Hawley
+      given-names: Douglas
+      affiliation: "Northwest Missouri State University, Maryville, MO, USA"
+  collection-title: "Proceedings of the 49th ACM Technical Symposium on Computer Science Education"
+  conference:
+    name: "SIGCSE 2018"
+    city: "Baltimore"
+    region: "Maryland"
+    country: "US"
+  publisher:
+    name: "ACM"
+    city: "New York"
+    region: "New York"
+    country: "US"
+  year: 2018
+  month: 2
+  start: 1054
+  end: 1054
+  doi: "10.1145/3159450.3162362"
+  url: "https://doi.org/10.1145/3159450.3162362"

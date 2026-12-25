@@ -27,8 +27,8 @@ function GetClock() {
   if (nmin < 10) nmin = '0' + nmin  // add a leading zero to minutes when less than 10
 
   // find the html element with an id = "clockbox"
-  // and set the inner HTML content to a nice date display
-  document.getElementById('clockbox').innerHTML = '' + tday[nday] +
+  // and set the text content to a nice date display
+  document.getElementById('clockbox').textContent = '' + tday[nday] +
     ' ' + tmonth[nmonth] + ' ' + ndate + '  ' + nhour + ':' + nmin + ampm + ''
 }
 /**
@@ -40,7 +40,7 @@ function GetGreeting() {
   var t = 'Good evening'
   if (nhour < 12) { t = 'Good morning' }
   else if (nhour < 17) { t = 'Good afternoon' }
-  document.getElementById('greeting').innerHTML = t + ', Bearcat!'
+  document.getElementById('greeting').textContent = t + ', Bearcat!'
 }
 
 /** 

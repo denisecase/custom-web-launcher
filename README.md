@@ -1,81 +1,130 @@
-# Semester New Tab Chrome Extenion
+# Custom Web Launcher (Chrome New Tab Extension)
 
-Customized Chrome 'New Tab' Extension, which can be updated to reflect current links each semester
+[![Manifest V3](https://img.shields.io/badge/Chrome%20Extension-Manifest%20V3-blue)](./manifest.json)
+[![Permissions: none](https://img.shields.io/badge/permissions-none-brightgreen)](./manifest.json)
+[![MIT](https://img.shields.io/badge/license-see%20LICENSE-yellow.svg)](./LICENSE)
+[![SIGCSE 2018 DOI](https://img.shields.io/badge/DOI-10.1145%2F3159450.3162362-blue)](https://doi.org/10.1145/3159450.3162362)
+[![Release Chrome Extension](https://github.com/denisecase/custom-web-launcher/actions/workflows/release-chrome-extension.yml/badge.svg)](https://github.com/denisecase/custom-web-launcher/actions/workflows/release-chrome-extension.yml)
+[![Check Links](https://github.com/denisecase/custom-web-launcher/actions/workflows/links.yml/badge.svg)](https://github.com/denisecase/custom-web-launcher/actions/workflows/links.yml)
+[![SBOM](https://github.com/denisecase/custom-web-launcher/actions/workflows/sbom.yml/badge.svg)](https://github.com/denisecase/custom-web-launcher/actions/workflows/sbom.yml)
 
+> Customized Chrome 'New Tab' Extension, which can be updated to reflect current links each semester.
 
 Extensions are small browser add-ons that add new and useful features to Chrome.
 
-## Links
+This one replaces the new tab page with a clock, a greeting, and your links.
+It is a working example for Northwest Missouri State University,
+built with plain HTML, CSS, and JavaScript, and ready to customize for your school.
 
-- [View this extension in the Chrome Web Store](
-https://chrome.google.com/webstore/detail/custom-web-launcher/bjcnlknhmbnejpgmpblndpddpckjhomm?hl=en)
+![New tab page with links, logo, clock, and greeting](images/screenshot.png)
 
-- [Check out the code on BitBucket](https://bitbucket.org/sigcse2018/chrome_home_nwmsu)
-- [Review the lessons on Canvas](https://nwmissouri.instructure.com/courses/16155)
+## Installation
+
+1. Get the files using one of these options:
+   - Download the `custom-web-launcher` ZIP file from the
+     [latest release](https://github.com/denisecase/custom-web-launcher/releases/latest) and extract it.
+   - Fork this repository and clone your fork.
+2. Move the folder somewhere permanent. Chrome runs the extension from this folder.
+3. Open `chrome://extensions` in Chrome.
+4. Turn on **Developer mode**.
+5. Select **Load unpacked** and choose the folder containing `manifest.json`.
+6. Open a new tab.
+
+To return to the standard new tab page, turn off the extension in `chrome://extensions`.
+
+## Customization
+
+Open the folder in an editor such as [VS Code](https://code.visualstudio.com/).
+Save your changes, then open a new tab to see them.
+
+| Item           | File            | Change                                                  |
+| -------------- | --------------- | ------------------------------------------------------- |
+| Links          | `tab.html`      | Edit the `<a>` elements in the `links` section          |
+| Heading        | `tab.html`      | Edit the text in the `<header>` element                 |
+| Logo           | `tab.html`      | Add an image to `images`, then edit the `<img>` element |
+| Greeting       | `tab.js`        | Edit `Bearcat` in the `GetGreeting` function            |
+| Colors         | `tab.css`       | Edit `background-color` and `color`                     |
+| Extension name | `manifest.json` | Edit `name`, then reload the extension                  |
+
+Each link has an address and a label:
+
+```html
+<a href="https://www.example.com/">Label</a>
+```
+
+## Files
+
+- `manifest.json` - extension name, version, icons, and settings
+- `tab.html` - page content and links
+- `tab.css` - page appearance
+- `tab.js` - clock and greeting
+- `images` - logo, icons, and screenshot
+- `docs` - workshop slides
+
+## Privacy
+
+The extension requests no permissions, collects no data,
+and makes no network requests of its own.
 
 ## SIGCSE 2018 Workshop
 
-Come to [SIGCSE 2018](https://sigcse2018.sigcse.org/)  to learn how to customize the extension.
-
 [302: Chrome Home: Six Fun Activities Introducing Basic Web Programming Techniques](https://sigcse2018.sigcse.org/attendees/workshops.html)
 
-Denise M. Case and Douglas Hawley
+- Denise M. Case and Douglas Hawley
+- Northwest Missouri State University
+- Friday, February 23, 2018, 7:00 pm - 10:00 pm, Room: 302
 
-Northwest Missouri State University
-
-
-Friday, February 23, 7:00 pm - 10:00 pm
-Room: 302
-
-This workshop will provide participants with several small, fun classroom activities culminating in a useful web-based application that allows individuals to fully customize the page resulting from opening a new tab in Google Chrome. Attendees will participate in and receive Canvas lessons introducing popular web-based techniques including HTML, JSON, Cascading Style Sheets, JavaScript and Google Chrome extension creation and distribution. The workshop proceeds in six short lessons in which we will:
+This workshop provided participants with several small, fun classroom activities culminating in a useful web-based application that allows individuals to fully customize the page resulting from opening a new tab in Google Chrome. Attendees participated in and received Canvas lessons introducing popular web-based techniques including HTML, JSON, Cascading Style Sheets, JavaScript and Google Chrome extension creation and distribution. The workshop proceeded in six short lessons in which we:
 
 1. download and install the free software required,
-
 2. introduce basic concepts in HTML,
-
 3. create and link cascading style sheets (CSS),
-
 4. construct a JavaScript file implementing some basic logic constructs into our web page,
-
 5. create a JSON manifest file to enable our app to serve as a Chrome extension, and
+6. make the extension available in the Chrome Web Store (if desired, small cost).
 
-6. make the extension available in the chrome web store (if desired, small cost).
- 
-Participants will create a “New Tab” extension for their school that can be customized and shared.
+Participants created a "New Tab" extension for their school that can be customized and shared.
 
-## References & Links
+### Workshop Slides
 
-- [Dillinger Markdown Editor](http://dillinger.io/)
-- [Bing Image URL](http://www.bing.com/HPImageArchive.aspx?format=js&idx=0&n=1)
-- [Stack Overflow Question](https://stackoverflow.com/questions/10639914/is-there-a-way-to-get-bings-photo-of-the-day/45472526#45472526)
-- [Clock](
-https://www.ricocheting.com/code/javascript/html-generator/date-time-clock)
+- [HTML](docs/HTML.pptx)
+- [CSS](docs/CSS.pptx)
+- [JavaScript](docs/JS.pptx)
+- [JSON](docs/JSON.pptx)
+- [Deployment](docs/Deploy.pptx)
 
-## Install Tools
+The slides are the 2018 originals. Chrome has since moved to Manifest V3,
+so use this repository's `manifest.json` as the current example.
 
-Install [Chocolately](https://chocolatey.org/install), a package manager for Windows. 
+### Workshop Links
 
-Chocolately makes it easy to install our other tools: 
-- Git for Windows (distributed version control system)
-- TortoiseGit (integrates Git with Windows File Explorer)
-- Visual Studio Code (code editor)
+- [Canvas lessons](https://nwmissouri.instructure.com/courses/16155) (may require sign-in)
+- [Original Bitbucket repository](https://bitbucket.org/sigcse2018/chrome_home_nwmsu)
 
-Open a PowerShell window as an administrator. Right-click on  Windows Start icon and click "Open PowerShell (Admin)".
+## Citation
 
-Run the following commands:
+Case, D., & Hawley, D. (2018).
+Chrome Home: Six Fun Activities Introducing Basic Web Programming Techniques (Abstract Only).
+In _Proceedings of the 49th ACM Technical Symposium on Computer Science Education_ (p. 1054). ACM.
+<https://doi.org/10.1145/3159450.3162362>
 
-```PowerShell
-choco install git
-choco install tortoisegit
-choco install visualstudiocode
-```
+See [CITATION.cff](./CITATION.cff).
 
-## Start Editing
+## License
 
-- Sign up for a BitBucket account.
-- Go to https://bitbucket.org/professorcase/chrome_new_tab_ext. 
-- [Fork the repository](https://confluence.atlassian.com/bitbucket/forking-a-repository-221449527.html) into your BitBucket account in the cloud. 
-- [Clone your repo](https://tortoisegit.org/docs/tortoisegit/tgit-dug-clone.html) down to your local machine.
-- Right-click in your new "chrome_new_tab_ext" folder and select "Open With Code"
+[MIT](./LICENSE)
 
+The license covers this project, not the Northwest Missouri State University name or logo.
+Replace the logo when customizing for another school.
 
+## Releases
+
+See [CHANGELOG.md](./CHANGELOG.md) for changes and the release procedure.
+
+## References
+
+- [Chrome extensions: get started](https://developer.chrome.com/docs/extensions/get-started)
+- [Publish in the Chrome Web Store](https://developer.chrome.com/docs/webstore/publish)
+- [Bing image URL](http://www.bing.com/HPImageArchive.aspx?format=js&idx=0&n=1)
+- [Bing photo of the day (Stack Overflow)](https://stackoverflow.com/questions/10639914/is-there-a-way-to-get-bings-photo-of-the-day/45472526#45472526)
+- [Clock](https://www.ricocheting.com/code/javascript/html-generator/date-time-clock)
