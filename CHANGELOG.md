@@ -13,6 +13,15 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ---
 
+## [0.5.1] - 2026-12-25
+
+### Changed
+
+- Replace the university logo with block NW letters on the page and icons.
+- Update the screenshot.
+
+---
+
 ## [0.5.0] - 2026-12-25
 
 ### Added
@@ -192,7 +201,8 @@ Do not use interactive rebase.
 
 ## Links
 
-[Unreleased]: https://github.com/denisecase/custom-web-launcher/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/denisecase/custom-web-launcher/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/denisecase/custom-web-launcher/releases/tag/v0.5.1
 [0.5.0]: https://github.com/denisecase/custom-web-launcher/releases/tag/v0.5.0
 
 <!-- markdownlint-enable MD024 -->

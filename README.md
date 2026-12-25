@@ -16,7 +16,7 @@ This one replaces the new tab page with a clock, a greeting, and your links.
 It is a working example for Northwest Missouri State University,
 built with plain HTML, CSS, and JavaScript, and ready to customize for your school.
 
-![New tab page with links, logo, clock, and greeting](images/screenshot.png)
+![New tab page with links, block NW, clock, and greeting](images/screenshot-nw.png)
 
 ## Installation
 

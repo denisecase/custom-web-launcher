@@ -121,8 +121,11 @@ jobs:
             tab.html
             tab.css
             tab.js
-            images/128x128.png
-            images/rsz_n60-2stack-w_small.png
+            images/nw-block.svg
+            images/nw-icon-16.png
+            images/nw-icon-32.png
+            images/nw-icon-48.png
+            images/nw-icon-128.png
           )
 
           zip_name="custom-web-launcher-$VERSION.zip"
